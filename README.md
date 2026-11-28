@@ -9,7 +9,7 @@ Android’s VPN settings; long-press it to open the app.
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/dgmltn/VPNTile"><img src="resources/badges/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
-Or download the latest `VPNTile-<version>.apk` from
+Or download the latest `VPNTile-v<version>.apk` from
 [Releases](https://github.com/dgmltn/VPNTile/releases) and open it on your phone.
 Requires Android 13 or newer.
 
@@ -31,6 +31,10 @@ Needs JDK 21 (Gradle downloads one if it’s missing).
 ./gradlew assembleDebug        # debug APK
 ./gradlew testDebugUnitTest    # unit and Robolectric tests
 ```
+
+## Releases
+
+See [RELEASES.md](RELEASES.md) for making a release.
 
 ## License
 

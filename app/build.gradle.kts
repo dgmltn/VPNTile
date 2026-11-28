@@ -13,20 +13,23 @@ android {
         applicationId = "com.dgmltn.vpntile"
         minSdk = 33
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = providers.gradleProperty("vpntile.versionCode").get().toInt()
+        versionName = providers.gradleProperty("vpntile.versionName").get()
     }
 
-    signingConfigs {
-        val keystorePath = providers.environmentVariable("SIGNING_KEYSTORE_PATH").orNull
-        if (keystorePath != null) {
+    // Release signing comes from the environment, which only the release workflow sets. Without
+    // it, release builds come out unsigned.
+    val keystore = providers.environmentVariable("ANDROID_KEYSTORE_FILE").orNull
+    if (keystore != null) {
+        signingConfigs {
             create("release") {
-                storeFile = file(keystorePath)
-                storePassword = providers.environmentVariable("SIGNING_STORE_PASSWORD").get()
-                keyAlias = providers.environmentVariable("SIGNING_KEY_ALIAS").get()
-                keyPassword = providers.environmentVariable("SIGNING_KEY_PASSWORD").get()
+                storeFile = file(keystore)
+                storePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD").get()
+                keyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS").get()
+                keyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD").get()
             }
         }
+        buildTypes { getByName("release") { signingConfig = signingConfigs.getByName("release") } }
     }
 
     buildTypes {
@@ -34,8 +37,6 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Unsigned when no keystore is configured, so local release builds still succeed.
-            signingConfig = signingConfigs.findByName("release")
         }
     }
 
